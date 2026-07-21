@@ -1,0 +1,5 @@
+user user1
+topic deny $SYS/#
+topic deny maison/lamp
+topic readwrite test/#
+topic read maison/temperature
