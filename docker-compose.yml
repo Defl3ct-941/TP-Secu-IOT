@@ -1,0 +1,19 @@
+services:
+  mqtt-broker:
+    image: eclipse-mosquitto:2.0
+    container_name: mqtt-broker
+    restart: unless-stopped
+    ports:
+      - "18883:1883"
+      - "8884:8883"
+    volumes:
+      - /etc/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - /etc/mosquitto/passwd:/mosquitto/config/passwd:ro
+      - /etc/mosquitto/acl:/mosquitto/config/acl:ro
+      - /etc/mosquitto/certs:/mosquitto/config/certs:ro
+      - mosquitto_data:/mosquitto/data
+      - mosquitto_log:/mosquitto/log
+
+volumes:
+  mosquitto_data:
+  mosquitto_log:
